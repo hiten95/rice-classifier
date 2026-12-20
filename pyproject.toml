@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rice-classifier"
+version = "0.1.0"
+description = "CNN-based rice variety classification project"
+requires-python = ">=3.10"
+dependencies = ["flask>=3.0", "tensorflow", "Pillow", "numpy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RiceLens · Rice Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="/">🌾 RiceLens</a><span>Computer vision project</span></nav>
+  <main>
+    <section class="hero"><div><p class="kicker">RICE VARIETY CLASSIFICATION</p><h1>Understand every grain.</h1><p class="lead">Upload a rice image and let a convolutional neural network identify its variety.</p></div><div class="hero-mark">◎</div></section>
+    <div class="grid">
+      <section class="panel"><p class="kicker">01 · UPLOAD SAMPLE</p><h2>Inspect a rice image</h2><p class="subtext">Use a centered, sharp image with even lighting for the best result.</p><form action="/predict" method="post" enctype="multipart/form-data"><label class="dropzone" for="image"><span class="upload-icon">↑</span><strong>Choose an image</strong><span>JPG, JPEG, or PNG · max 8 MB</span><input id="image" name="image" type="file" accept="image/png,image/jpeg" required></label><button type="submit">Classify image <span>→</span></button></form>{% if error %}<div class="alert">{{ error }}</div>{% endif %}</section>
+      <section class="panel"><p class="kicker">02 · PREDICTION</p><h2>Classification result</h2>{% if result %}<div class="result"><span class="result-label">Predicted variety</span><strong>{{ result }}</strong><div class="confidence"><span>Confidence</span><span>{{ '%.1f'|format(confidence) }}%</span></div><div class="bar"><i style="width: {{ confidence }}%"></i></div></div>{% elif model %}<div class="empty"><span>✦</span><p>Your result will appear here after uploading an image.</p></div>{% else %}<div class="empty warning"><span>!</span><p>The interface is ready. Add <code>CNN_model.keras</code> to the <code>models</code> folder to enable predictions.</p></div>{% endif %}</section>
+    </div>
+    {% if history %}<section class="overview"><div><p class="kicker">PREDICTION HISTORY</p><h2>Recent classifications</h2></div><div class="chips">{% for item in history %}<span>{{ item.label }} · {{ '%.1f'|format(item.confidence) }}%</span>{% endfor %}</div></section>{% endif %}
+    <section class="overview"><div><p class="kicker">PROJECT OVERVIEW</p><h2>Built for five distinct varieties</h2></div><div class="chips">{% for name in classes %}<span>{{ name }}</span>{% endfor %}</div></section>
+  </main>
+  <footer>RiceLens · CNN image classification · Interview project</footer>
+</body>
+</html>

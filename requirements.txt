@@ -1,0 +1,7 @@
+flask>=3.0
+gunicorn; sys_platform != "win32"
+tensorflow
+Pillow
+numpy
+scikit-learn
+pytest
