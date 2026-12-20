@@ -49,7 +49,8 @@ def main():
     model = tf.keras.Sequential([augmentation, tf.keras.layers.Conv2D(32, 3, activation="relu", input_shape=(*IMAGE_SIZE, 3)), tf.keras.layers.MaxPooling2D(), tf.keras.layers.Conv2D(64, 3, activation="relu"), tf.keras.layers.MaxPooling2D(), tf.keras.layers.Conv2D(128, 3, activation="relu"), tf.keras.layers.GlobalAveragePooling2D(), tf.keras.layers.Dropout(0.3), tf.keras.layers.Dense(len(CLASSES), activation="softmax")])
     model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
     callbacks = [tf.keras.callbacks.EarlyStopping(monitor="val_accuracy", patience=3, restore_best_weights=True)]
-    model.fit(train, validation_data=validation, epochs=15, callbacks=callbacks)
+    callbacks.append(tf.keras.callbacks.CSVLogger(ROOT / "reports" / "training_history.csv"))
+    history = model.fit(train, validation_data=validation, epochs=15, callbacks=callbacks)
     loss, accuracy = model.evaluate(test)
     MODEL_PATH.parent.mkdir(exist_ok=True)
     model.save(MODEL_PATH)
