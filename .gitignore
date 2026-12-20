@@ -3,11 +3,10 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .streamlit_uploaded_image
-models/*.keras
-models/*.h5
 data/
 dataset/
 rice-image-dataset/
 uploads/
+*.log
 *.zip
 .streamlit/secrets.toml
